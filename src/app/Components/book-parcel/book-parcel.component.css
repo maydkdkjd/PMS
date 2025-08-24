@@ -1,0 +1,216 @@
+/* ======= Page Theme (Light) ======= */
+:host {
+  --bg: #f7f9fc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent1: #2563eb;  /* blue */
+  --accent2: #9333ea;  /* violet */
+  --green: #16a34a;
+  --border: #e2e8f0;
+  --shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display: block;
+  color: var(--text);
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ======= Hero ======= */
+.hero {
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: white;
+  padding: 48px 20px 36px;
+  text-align: center;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 5vw, 40px);
+}
+.hero p {
+  margin: 0;
+  color: #e0e7ff;
+}
+
+/* ======= Wizard Bar ======= */
+.wizard {
+  max-width: 1100px;
+  margin: 24px auto 60px;
+  padding: 0 20px;
+}
+.steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  color: var(--muted);
+  font-weight: 600;
+}
+.step span {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--border);
+  margin-bottom: 6px;
+}
+.step.active {
+  color: var(--accent1);
+}
+.step.active span {
+  background: var(--accent1);
+  color: white;
+}
+
+/* ======= Panels ======= */
+.panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  animation: fadeIn 0.25s ease-in;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+/* ======= Inputs ======= */
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+}
+label { display: flex; flex-direction: column; font-size: 14px; }
+label.col-span-2 { grid-column: span 2; }
+
+input, textarea {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+input:focus, textarea:focus {
+  border-color: var(--accent1);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+small {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+/* ======= Toggles ======= */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* ======= Service + Summary ======= */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+}
+.service-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  padding: 16px;
+}
+.radio-group { display: grid; gap: 10px; margin: 12px 0; }
+.add-ons { display: grid; gap: 10px; margin: 12px 0; }
+
+.summary {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.summary h3 { margin: 0 0 10px; }
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 8px;
+}
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  padding: 10px 12px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* ======= Buttons ======= */
+.nav {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn.ghost {
+  background: #e2e8f0;
+  color: var(--text);
+}
+.btn.next {
+  background: var(--accent1);
+  color: white;
+}
+.btn.submit {
+  width: 100%;
+  background: var(--green);
+  color: white;
+}
+
+/* ======= Metrics ======= */
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ======= Responsive ======= */
+@media (max-width: 860px) {
+  .service-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .inputs { grid-template-columns: 1fr; }
+}

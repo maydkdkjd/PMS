@@ -1,0 +1,100 @@
+.bookings-container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #2c3e50;
+}
+
+.bookings-container h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+  color: #1a252f;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+}
+
+.loading {
+  color: #3498db;
+  font-weight: 600;
+}
+
+.error {
+  color: #e74c3c;
+  font-weight: 600;
+  background: #fdecea;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.no-bookings {
+  font-size: 1rem;
+  color: #7f8c8d;
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed #bdc3c7;
+  border-radius: 10px;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.booking-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.booking-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.booking-id {
+  font-size: 0.95rem;
+  color: #34495e;
+  background: #ecf0f1;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.status {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+  font-weight: 600;
+  color: #fff;
+}
+
+.status.completed {
+  background-color: #27ae60;
+}
+
+.status.pending {
+  background-color: #f39c12;
+}
+
+.status.cancelled {
+  background-color: #e74c3c;
+}
+
+.card-body p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  color: #2c3e50;
+}

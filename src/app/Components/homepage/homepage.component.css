@@ -1,0 +1,153 @@
+.landing-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 10%;
+  background: linear-gradient(135deg, #00264d, #004080);
+  color: white;
+}
+
+.hero-content {
+  max-width: 50%;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero-content .highlight {
+  color: #FFD700;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+.hero-image img {
+  width: 420px;
+  border-radius: 12px;
+}
+
+/* CTA Button */
+.cta-btn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #FFD700;
+  color: #00264d;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cta-btn:hover {
+  background: #e6c200;
+}
+
+.secondary-btn {
+  padding: 10px 20px;
+  border: 2px solid #004080;
+  background: transparent;
+  color: #004080;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.secondary-btn:hover {
+  background: #004080;
+  color: white;
+}
+
+/* Features */
+.features {
+  padding: 60px 10%;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.features h2 {
+  margin-bottom: 40px;
+  font-size: 2rem;
+  color: #00264d;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card img {
+  width: 50px;
+  margin-bottom: 15px;
+}
+
+/* About */
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 10%;
+  background: white;
+}
+
+.about-text {
+  max-width: 50%;
+}
+
+.about-text h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: #00264d;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.about-image img {
+  width: 400px;
+  border-radius: 10px;
+}
+
+/* CTA Section */
+.cta-section {
+  text-align: center;
+  padding: 50px 10%;
+  background: linear-gradient(135deg, #004080, #001f33);
+  color: white;
+}
+
+.cta-section h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.cta-section p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}

@@ -1,0 +1,7 @@
+<div class="popup-overlay" *ngIf="show">
+  <div class="popup-box" [ngClass]="type">
+    <span class="close-btn" (click)="closePopup()">×</span>
+    <h3>{{ type | titlecase }}</h3>
+    <p>{{ message }}</p>
+  </div>
+</div>

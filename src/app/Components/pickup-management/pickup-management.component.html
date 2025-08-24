@@ -1,0 +1,40 @@
+<!-- <div class="pickup-container">
+  <h2><i class="fas fa-calendar-check"></i> Pickup Management</h2>
+
+  <div *ngIf="loading" class="loading">Loading pickups...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+
+  <div class="pickup-form">
+    <input type="text" placeholder="Customer Name" [(ngModel)]="newPickup.customerName" />
+    <input type="text" placeholder="Address" [(ngModel)]="newPickup.address" />
+    <input type="date" [(ngModel)]="newPickup.scheduledDate" />
+    <button (click)="addPickup()">Add Pickup</button>
+  </div>
+
+  <table class="pickup-table" *ngIf="pickups.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Address</th>
+        <th>Scheduled Date</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let pickup of pickups">
+        <td>{{ pickup.id }}</td>
+        <td>{{ pickup.customerName }}</td>
+        <td>{{ pickup.address }}</td>
+        <td>{{ pickup.scheduledDate | date }}</td>
+        <td>{{ pickup.status }}</td>
+        <td>
+          <button (click)="updateStatus(pickup, 'ASSIGNED')">Assign</button>
+          <button (click)="updateStatus(pickup, 'COMPLETED')">Complete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->

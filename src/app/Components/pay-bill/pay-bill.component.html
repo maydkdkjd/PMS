@@ -1,0 +1,69 @@
+<div class="payment-container">
+  <!-- Bill Summary -->
+  <div class="card bill-card">
+    <h2><i class="fas fa-file-invoice-dollar"></i> Bill Summary</h2>
+    <div class="bill-details">
+      <p><strong>Parcel ID:</strong> #P12345</p>
+      <p><strong>Amount Due:</strong> ₹550.00</p>
+      <p><strong>Status:</strong> <span class="pending">Pending</span></p>
+    </div>
+  </div>
+
+  <!-- Payment Options -->
+  <div class="card payment-card">
+    <h2><i class="fas fa-wallet"></i> Select Payment Method</h2>
+    <div class="method-options">
+      <div class="method" [class.active]="paymentMethod === 'card'" (click)="paymentMethod = 'card'">
+        <i class="fas fa-credit-card"></i>
+        <span>Credit / Debit Card</span>
+      </div>
+      <div class="method" [class.active]="paymentMethod === 'upi'" (click)="paymentMethod = 'upi'">
+        <i class="fas fa-mobile-alt"></i>
+        <span>UPI</span>
+      </div>
+      <div class="method" [class.active]="paymentMethod === 'netbanking'" (click)="paymentMethod = 'netbanking'">
+        <i class="fas fa-university"></i>
+        <span>Net Banking</span>
+      </div>
+    </div>
+
+    <!-- Card Payment -->
+    <form class="form" *ngIf="paymentMethod === 'card'" (ngSubmit)="processPayment()">
+      <h3>Enter Card Details</h3>
+      <input type="text" placeholder="Card Holder Name" required>
+      <input type="text" placeholder="Card Number" maxlength="16" required>
+      <div class="row">
+        <input type="text" placeholder="MM/YY" maxlength="5" required>
+        <input type="password" placeholder="CVV" maxlength="3" required>
+      </div>
+      <button type="submit"><i class="fas fa-lock"></i> Pay ₹550</button>
+    </form>
+
+    <!-- UPI Payment -->
+    <form class="form" *ngIf="paymentMethod === 'upi'" (ngSubmit)="processPayment()">
+      <h3>Enter UPI ID</h3>
+      <input type="text" placeholder="example@upi" required>
+      <button type="submit"><i class="fas fa-lock"></i> Pay ₹550</button>
+    </form>
+
+    <!-- Net Banking -->
+    <form class="form" *ngIf="paymentMethod === 'netbanking'" (ngSubmit)="processPayment()">
+      <h3>Select Bank</h3>
+      <select required>
+        <option value="" disabled selected>Select Bank</option>
+        <option>SBI</option>
+        <option>HDFC</option>
+        <option>ICICI</option>
+        <option>Axis Bank</option>
+      </select>
+      <button type="submit"><i class="fas fa-lock"></i> Pay ₹550</button>
+    </form>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="card confirmation" *ngIf="paymentSuccess">
+    <h2><i class="fas fa-check-circle success"></i> Payment Successful</h2>
+    <p>Your transaction ID is <strong>#TXN123456789</strong></p>
+    <a routerLink="/user-home" class="btn">Go to Dashboard</a>
+  </div>
+</div>

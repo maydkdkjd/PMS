@@ -1,0 +1,55 @@
+<div class="homepage">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">📦 Parcel Manager</div>
+    <ul class="nav-links">
+      <li><a routerLink="/home"><i class="fas fa-home"></i> Home</a></li>
+      <li><a routerLink="/book-parcel"><i class="fas fa-box"></i> Book Parcel</a></li>
+      <li><a routerLink="/delivery-track"><i class="fas fa-search"></i> Track Parcel</a></li>
+      <li><a routerLink="/pay-bill"><i class="fas fa-credit-card"></i> Pay-bill</a></li>
+      <li><a routerLink="/login"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Welcome Section -->
+  <section class="welcome">
+    <h1>Welcome back, <span class="highlight">Parcel Manager User</span> 👋</h1>
+    <p>Quickly access your parcel services below.</p>
+    <div class="quick-actions">
+      <button routerLink="/book-parcel"><i class="fas fa-plus-circle"></i> Book Parcel</button>
+      <button routerLink="/delivery-track"><i class="fas fa-search"></i> Track Parcel</button>
+      <button routerLink="/previous-bookings"><i class="fas fa-history"></i> Previous Bookings</button>
+    </div>
+  </section>
+
+  <!-- User Dashboard Shortcuts -->
+  <section class="dashboard">
+    <h2>Your Dashboard</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-box"></i>
+        <h3>Book a Parcel</h3>
+        <p>Send parcels quickly and securely with real-time updates.</p>
+        <a routerLink="/book-parcel">Go</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-truck-moving"></i>
+        <h3>Track Deliveries</h3>
+        <p>Check the live status of your booked parcels.</p>
+        <a routerLink="/delivery-track">Track</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-credit-card"></i>
+        <h3>Payments</h3>
+        <p>Manage transactions, invoices and receipts easily.</p>
+        <a routerLink="/pay-bill">View</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-user-cog"></i>
+        <h3>Profile</h3>
+        <p>Update account details and manage your settings.</p>
+        <a routerLink="/profile">Edit</a>
+      </div>
+    </div>
+  </section>
+</div>

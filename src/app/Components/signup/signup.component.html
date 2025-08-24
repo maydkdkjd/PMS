@@ -1,0 +1,130 @@
+<div class="signup-container">
+  <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+
+  <form #signupForm="ngForm" (ngSubmit)="onSubmit(signupForm)">
+    <!-- Name -->
+    <div class="form-group">
+      <label><i class="fas fa-user"></i> Full Name</label>
+      <input type="text" name="name" [(ngModel)]="user.name" required minlength="3" #name="ngModel">
+      <div class="error" *ngIf="name.invalid && name.touched">
+        Name must be at least 3 characters.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label><i class="fas fa-envelope"></i> Email</label>
+      <input type="email" name="email" [(ngModel)]="user.email" required email #email="ngModel">
+      <div class="error" *ngIf="email.invalid && email.touched">
+        Enter a valid email.
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+      <label><i class="fas fa-phone"></i> Phone</label>
+      <input type="tel" name="phone" [(ngModel)]="user.phone" required pattern="^[0-9]{10}$" #phone="ngModel">
+      <div class="error" *ngIf="phone.invalid && phone.touched">
+        Enter a valid 10-digit phone number.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label><i class="fas fa-map-marker-alt"></i>
+ Address</label>
+      <input type="textarea" name="pincode">
+    </div>
+
+    <!-- Pincode -->
+    <div class="form-group">
+      <label><i class="fas fa-map-pin"></i> Pincode</label>
+      <input type="text" name="pincode" [(ngModel)]="user.pincode" required pattern="^[0-9]{6}$" #pincode="ngModel">
+      <div class="error" *ngIf="pincode.invalid && pincode.touched">
+        Enter a valid 6-digit pincode.
+      </div>
+    </div>
+
+    <!-- Role -->
+    <div class="form-group">
+      <label><i class="fas fa-user-tag"></i> Role</label>
+      <select name="role" [(ngModel)]="user.role" required #role="ngModel">
+        <option value="" disabled selected>Select role</option>
+        <option value="USER">User</option>
+        <option value="ADMIN">Admin</option>
+      </select>
+      <div class="error" *ngIf="role.invalid && role.touched">
+        Please select a role.
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group password-group">
+      <label><i class="fas fa-lock"></i> Password</label>
+      <div class="password-wrapper">
+        <input 
+          [type]="showPassword ? 'text' : 'password'" 
+          name="password" 
+          [(ngModel)]="user.password" 
+          required minlength="6" 
+          #password="ngModel" 
+          placeholder="Enter password"
+        />
+        
+        <!-- Toggle visibility -->
+        <i class="fas" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" 
+           (click)="togglePassword()" class="toggle-icon"></i>
+
+        <!-- Tooltip -->
+        <i class="fas fa-info-circle info-icon">
+          <span class="tooltip">
+            Password must contain:<br>
+            • At least 6 characters<br>
+            • One uppercase letter<br>
+            • One lowercase letter<br>
+            • One number<br>
+            • One special character
+          </span>
+        </i>
+      </div>
+      <div class="error" *ngIf="password.invalid && password.touched">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label><i class="fas fa-check-circle"></i> Confirm Password</label>
+      <input 
+        [type]="showPassword ? 'text' : 'password'" 
+        name="confirmPassword" 
+        [(ngModel)]="user.confirmPassword" 
+        required 
+        #confirmPassword="ngModel" 
+        placeholder="Re-enter password"
+      />
+      <div class="error" *ngIf="user.password !== user.confirmPassword && confirmPassword.touched">
+        Passwords do not match.
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-actions">
+      <button type="submit" [disabled]="signupForm.invalid">
+        <i class="fas fa-user-check"></i> Sign Up
+      </button>
+
+      <button type="reset" [disabled]="signupForm.invalid">
+            <i class="fas fa-undo"></i> Reset
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Popup -->
+<app-popup 
+  [title]="popupTitle" 
+  [message]="popupMessage" 
+  [type]="popupType" 
+  [show]="showPopup" 
+  (close)="closePopup()">
+</app-popup>

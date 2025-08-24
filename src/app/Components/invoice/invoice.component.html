@@ -1,0 +1,55 @@
+<div class="invoice-container">
+  <header class="invoice-header">
+    <h1>Parcel Invoice</h1>
+    <div>
+      <p><strong>Booking ID:</strong> {{ bookingData?.bookingId }}</p>
+      <p><strong>Pickup Date:</strong> {{ bookingData?.pickupDate | date }}</p>
+    </div>
+  </header>
+
+  <!-- Sender Info -->
+  <section>
+    <h2><i class="fas fa-user"></i> Sender Details</h2>
+    <p><strong>Name:</strong> {{ bookingData?.senderName }}</p>
+    <p><strong>Phone:</strong> {{ bookingData?.senderPhone }}</p>
+    <p><strong>Address:</strong> {{ bookingData?.senderAddress }} - {{ bookingData?.senderPincode }}</p>
+  </section>
+
+  <!-- Receiver Info -->
+  <section>
+    <h2><i class="fas fa-user-friends"></i> Receiver Details</h2>
+    <p><strong>Name:</strong> {{ bookingData?.receiverName }}</p>
+    <p><strong>Phone:</strong> {{ bookingData?.receiverPhone }}</p>
+    <p><strong>Address:</strong> {{ bookingData?.receiverAddress }} - {{ bookingData?.receiverPincode }}</p>
+  </section>
+
+  <!-- Parcel Info -->
+  <section>
+    <h2><i class="fas fa-box"></i> Parcel Details</h2>
+    <p><strong>Contents:</strong> {{ bookingData?.contents }}</p>
+    <p><strong>Weight (kg):</strong> {{ bookingData?.weightKg }}</p>
+    <p><strong>Dimensions (cm):</strong> 
+       {{ bookingData?.lengthCm }} × {{ bookingData?.widthCm }} × {{ bookingData?.heightCm }}</p>
+    <p><strong>Chargeable Weight:</strong> {{ bookingData?.chargeableWeight }}</p>
+    <p><strong>Service Type:</strong> {{ bookingData?.serviceType }}</p>
+    <p><strong>Fragile:</strong> {{ bookingData?.fragile ? 'Yes' : 'No' }}</p>
+    <p><strong>COD:</strong> {{ bookingData?.cod ? 'Yes' : 'No' }}</p>
+    <p><strong>Insurance:</strong> {{ bookingData?.insurance ? 'Yes' : 'No' }}</p>
+  </section>
+
+  <!-- Cost Summary -->
+  <section class="cost-summary">
+    <h2>Total Estimate</h2>
+    <h3>₹ {{ bookingData?.estimate }}</h3>
+  </section>
+
+  <!-- Action Buttons -->
+  <div class="invoice-actions">
+    <button class="btn btn-primary" (click)="downloadInvoice()">
+      <i class="fas fa-file-download"></i> Download Invoice
+    </button>
+    <button class="btn btn-success" (click)="goToPayment()">
+      <i class="fas fa-credit-card"></i> Proceed to Payment
+    </button>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="support-container">
+  <h1>Customer Support</h1>
+  <p class="subtitle">
+    We’re here to help you with your parcel management needs.
+    Get in touch via any of the channels below.
+  </p>
+
+  <div class="support-grid">
+    <!-- Phone Support -->
+    <div class="support-card">
+      <div class="icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Phone Support">
+      </div>
+      <h3>Phone Support</h3>
+      <p>Call us anytime: <a href="tel:+18001234567">+1 800 123 4567</a></p>
+    </div>
+
+    <!-- Email Support -->
+    <div class="support-card">
+      <div class="icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Email Support">
+      </div>
+      <h3>Email Support</h3>
+      <p>Reach out via email: <a href="mailto:support@parcelmanager.com">support@parcelmanager.com</a></p>
+    </div>
+
+    <!-- Live Chat -->
+    <div class="support-card">
+      <div class="icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/4715/4715220.png" alt="Live Chat">
+      </div>
+      <h3>Live Chat</h3>
+      <p>Chat with our support team in real-time directly from the portal.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="support-card">
+      <div class="icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/892/892781.png" alt="FAQ">
+      </div>
+      <h3>FAQ</h3>
+      <p>Check our frequently asked questions to get instant answers.</p>
+    </div>
+  </div>
+
+  <div class="contact-form-container">
+    <h2>Send Us a Message</h2>
+    <form #supportForm="ngForm" (ngSubmit)="submitForm(supportForm)">
+      <input type="text" name="name" [(ngModel)]="contact.name" placeholder="Your Name" required>
+      <input type="email" name="email" [(ngModel)]="contact.email" placeholder="Your Email" required>
+      <textarea name="message" [(ngModel)]="contact.message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit" [disabled]="supportForm.invalid">Submit</button>
+    </form>
+  </div>
+</div>

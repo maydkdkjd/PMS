@@ -1,0 +1,40 @@
+<div class="bookings-container">
+  <h2><i class="fas fa-box-open"></i> Previous Bookings</h2>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading">Loading bookings...</div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- No Bookings -->
+  <div *ngIf="!loading && bookings.length === 0 && !error" class="no-bookings">
+    No bookings found.
+  </div>
+
+  <!-- Bookings Grid -->
+  <div class="booking-grid" *ngIf="bookings.length > 0">
+    <div *ngFor="let booking of bookings" class="booking-card">
+      <div class="card-header">
+        <span class="booking-id">#{{ booking.id }}</span>
+        <span class="status" 
+              [ngClass]="{
+                'completed': booking.status === 'Completed',
+                'pending': booking.status === 'Pending',
+                'cancelled': booking.status === 'Cancelled'
+              }">
+          {{ booking.status }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <p><strong>Sender:</strong> {{ booking.senderName }}</p>
+        <p><strong>Receiver:</strong> {{ booking.receiverName }}</p>
+        <p><strong>Weight:</strong> {{ booking.weightKg }} kg</p>
+        <p><strong>Service:</strong> {{ booking.serviceType }}</p>
+        <p><strong>Pickup:</strong> {{ booking.pickupDate }}</p>
+        <p><strong>Estimate:</strong> ₹{{ booking.estimate }}</p>
+      </div>
+    </div>
+  </div>
+</div>

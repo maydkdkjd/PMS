@@ -1,0 +1,69 @@
+<!-- Navbar -->
+<nav class="admin-navbar">
+  <div class="logo">
+    <i class="fas fa-box"></i>
+    <span>Parcel Manager</span>
+  </div>
+  <ul class="nav-links">
+    <li><a routerLink="/admin-home"><i class="fas fa-home"></i> Dashboard</a></li>
+    <li><a routerLink="/pickup-management"><i class="fas fa-calendar-check"></i> Pickups</a></li>
+    <li><a routerLink="/delivery-update"><i class="fas fa-shipping-fast"></i> Delivery</a></li>
+    <li><a routerLink="/reports"><i class="fas fa-chart-line"></i> Reports</a></li>
+    <li><a (click)="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+  </ul>
+</nav>
+
+<!-- Dashboard -->
+<div class="admin-dashboard">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Welcome back, Admin</p>
+  </header>
+
+  <!-- Quick Stats -->
+  <div class="stats-container">
+    <div class="stat-card">
+      <i class="fas fa-truck"></i>
+      <div>
+        <h2>{{ totalPickups }}</h2>
+        <p>Active Pickups</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-box"></i>
+      <div>
+        <h2>{{ totalParcels }}</h2>
+        <p>Parcels Processed</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-clock"></i>
+      <div>
+        <h2>{{ pendingTasks }}</h2>
+        <p>Pending Tasks</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-user-check"></i>
+      <div>
+        <h2>{{ completedTasks }}</h2>
+        <p>Completed Tasks</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions-container">
+    <a routerLink="/pickup-management" class="action-card">
+      <i class="fas fa-calendar-check"></i>
+      <h3>Pickup Scheduling</h3>
+      <p>View & assign parcel pickups</p>
+    </a>
+    <a routerLink="/delivery-update" class="action-card">
+      <i class="fas fa-shipping-fast"></i>
+      <h3>Delivery Updates</h3>
+      <p>Track and update parcel deliveries</p>
+    </a>
+  </div>
+</div>

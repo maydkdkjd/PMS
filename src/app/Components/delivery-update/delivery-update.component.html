@@ -1,0 +1,49 @@
+<div class="delivery-container">
+  <h2><i class="fas fa-truck"></i> Delivery Updates</h2>
+
+  <!-- Loader & Error -->
+  <div *ngIf="loading" class="loading">Loading deliveries...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Delivery List -->
+  <table class="delivery-table" *ngIf="deliveries.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Parcel</th>
+        <th>Customer</th>
+        <th>Destination</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let delivery of deliveries">
+        <td>{{ delivery.id }}</td>
+        <td>{{ delivery.parcelId }}</td>
+        <td>{{ delivery.customerName }}</td>
+        <td>{{ delivery.destination }}</td>
+        <td>
+          <span 
+            class="status" 
+            [ngClass]="{
+              'completed': delivery.status === 'DELIVERED',
+              'pending': delivery.status === 'IN_TRANSIT',
+              'cancelled': delivery.status === 'CANCELLED'
+            }">
+            {{ delivery.status | titlecase }}
+          </span>
+        </td>
+        <td>
+          <button class="btn transit" (click)="updateStatus(delivery, 'IN_TRANSIT')">In Transit</button>
+          <button class="btn delivered" (click)="updateStatus(delivery, 'DELIVERED')">Delivered</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- No Deliveries -->
+  <div *ngIf="!loading && deliveries.length === 0" class="no-deliveries">
+    No delivery records available.
+  </div>
+</div>
